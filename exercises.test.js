@@ -145,3 +145,10 @@ test('CSV opens in Excel with Belgian settings', () => {
     'Deeltafels 5;10 / 5 =;3;1;Fout\r\n' +
     'Maaltafels 6, 7;6 x 7 =;;0;Niet gemaakt\r\n');
 });
+
+test('index.html loads this version of exercises.js, not a cached older one', () => {
+  const { readFileSync } = require('node:fs');
+  const read = name => readFileSync(`${__dirname}/${name}`, 'utf8').replaceAll('\r\n', '\n');
+  const version = require('node:crypto').createHash('sha256').update(read('exercises.js')).digest('hex').slice(0, 8);
+  assert.ok(read('index.html').includes(`src="exercises.js?v=${version}"`), `use exercises.js?v=${version} in index.html`);
+});
