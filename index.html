@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenen</title>
+<meta name="description" content="Oefen maaltafels, deeltafels, optellen en aftrekken. Gratis en zonder account.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<style>
+  :root { --blue: #2f6690; --dark: #1e4667; --green: #317a2e; --red: #c41b20; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; color: #111;
+    font: 1.125rem/1.4 system-ui, sans-serif;
+    background: linear-gradient(to top right, #8fb0cb, #c3d9e8 45%, #fff) fixed;
+  }
+  button {
+    min-height: 48px; padding: .5rem 1rem; border: 2px solid var(--dark); border-radius: 6px;
+    background: var(--blue); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:hover:enabled { background: var(--dark); }
+  button:disabled { background: #d5dde3; border-color: #a9b5be; color: #56626b; cursor: default; }
+  :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+
+  nav { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem; background: #fff; border-bottom: 1px solid var(--dark); }
+  nav button[aria-current] { background: #fff; color: var(--dark); }
+
+  main { padding: 1rem 1.25rem; max-width: 60rem; }
+  h1 { margin: 0 0 1rem; font-size: 1.8rem; font-weight: 500; }
+  #practice { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+  #work { flex: 1 1 20rem; min-width: 0; }
+
+  fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+  #tables { display: grid; grid-template-columns: repeat(5, minmax(0, 4.5rem)); margin-top: .5rem; }
+  label.check { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; }
+  label.check input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--blue); }
+
+  #answerForm { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  #answerForm label { font-size: 2.8rem; white-space: nowrap; }
+  #answer { width: 6.5rem; padding: .2rem .5rem; border: 2px solid var(--blue); border-radius: 6px; background: #f0f8ff; color: #111; font: inherit; font-size: 2.8rem; }
+  #message { min-height: 4rem; margin-top: 1rem; font-size: 1.4rem; font-weight: 600; }
+  #message.good { color: #1f5a1d; }
+  #message.bad { color: #96070c; }
+
+  #score { padding: 1rem; border: 2px solid var(--blue); border-radius: 6px; background: #ffffffa0; }
+  #score h2 { margin: 0 0 .5rem; font-size: 1.5rem; font-weight: 500; }
+  #score > div { display: flex; gap: 1.5rem; align-items: flex-end; }
+  #score p { min-width: 5rem; margin: 0; font-size: 1.4rem; white-space: pre-line; }
+  #bar { display: flex; align-items: flex-end; width: 44px; height: 140px; background: var(--red); }
+  #fill { width: 100%; height: 100%; background: var(--green); }
+
+  .scroll { overflow-x: auto; margin-top: 1rem; }
+  table { border-collapse: collapse; background: #ffffffb0; }
+  th, td { padding: .5rem .75rem; border: 1px solid #6c7b87; text-align: left; white-space: nowrap; }
+  td:nth-child(4) { text-align: right; }
+  td.good { color: #1f5a1d; font-weight: 600; }
+  td.bad { color: #96070c; font-weight: 600; }
+</style>
+</head>
+<body>
+<nav aria-label="Oefeningen">
+  <button type="button" data-view="multiply">Maaltafels</button>
+  <button type="button" data-view="divide">Deeltafels</button>
+  <button type="button" data-view="TE+E">TE + E</button>
+  <button type="button" data-view="TE+TE">TE + TE</button>
+  <button type="button" data-view="TE-E">TE - E</button>
+  <button type="button" data-view="TE-TE">TE - TE</button>
+  <button type="button" data-view="overview">Overzicht</button>
+</nav>
+
+<main>
+  <h1 id="title"></h1>
+
+  <div id="practice">
+    <div id="work">
+      <fieldset id="tableOptions" aria-labelledby="title">
+        <button type="button" id="checkAll">Kies alles</button>
+        <button type="button" id="uncheckAll">Kies geen enkele</button>
+        <div id="tables"></div>
+      </fieldset>
+      <fieldset id="bridgeOptions" aria-labelledby="title">
+        <label class="check"><input type="checkbox" id="bridge"> Met brug</label>
+      </fieldset>
+
+      <button type="button" id="next">Geef mij een oefening, alsjeblieft</button>
+
+      <form id="answerForm" autocomplete="off" hidden>
+        <label for="answer" id="question"></label>
+        <input id="answer" inputmode="numeric" maxlength="3">
+        <button id="check">Is het juist?</button>
+      </form>
+      <div id="message" role="status"></div>
+    </div>
+
+    <section id="score" aria-labelledby="scoreTitle">
+      <h2 id="scoreTitle">Score</h2>
+      <div>
+        <p id="scoreText"></p>
+        <div id="bar" aria-hidden="true"><div id="fill"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="overview" hidden>
+    <p id="empty">Je hebt nog geen oefeningen gemaakt.</p>
+    <div id="results">
+      <button type="button" id="export">Exporteren</button>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="title">
+        <table>
+          <thead><tr id="columns"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="exercises.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { ALL_TABLES, COLUMNS, LABELS, Session, isSolved, toCsv, toRow, usesTables } = Rekenen;
+  const $ = id => document.getElementById(id);
+  const session = new Session();
+  let type;
+  let current = null;
+
+  function element(tag, text) {
+    const result = document.createElement(tag);
+    result.textContent = text;
+    return result;
+  }
+
+  for (const table of ALL_TABLES) {
+    const label = element('label', ` ${table}`);
+    label.className = 'check';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = table;
+    label.prepend(box);
+    $('tables').append(label);
+  }
+  $('columns').append(...COLUMNS.map(name => {
+    const header = element('th', name);
+    header.scope = 'col';
+    return header;
+  }));
+
+  const tableBoxes = [...$('tables').querySelectorAll('input')];
+  const setTables = checked => tableBoxes.forEach(box => { box.checked = checked; });
+
+  function showMessage(text, className = '') {
+    $('message').textContent = text;
+    $('message').className = className;
+  }
+
+  function showScore() {
+    const { correct, attempts, percentage } = session.score;
+    $('scoreText').textContent = attempts ? `${correct} / ${attempts}\n${percentage} %` : '';
+    $('fill').style.height = `${percentage}%`;
+  }
+
+  function showOverview() {
+    const hasExercises = session.exercises.length > 0;
+    $('empty').hidden = hasExercises;
+    $('results').hidden = !hasExercises;
+    $('rows').replaceChildren(...session.exercises.map(exercise => {
+      const row = document.createElement('tr');
+      row.append(...toRow(exercise).map(value => element('td', value)));
+      const solved = isSolved(exercise);
+      row.lastChild.className = solved ? 'good' : 'bad';
+      row.lastChild.prepend(solved ? '✔ ' : '✘ ');
+      return row;
+    }));
+  }
+
+  function show(view) {
+    for (const button of document.querySelectorAll('nav button')) {
+      if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+    const overview = view === 'overview';
+    $('practice').hidden = overview;
+    $('overview').hidden = !overview;
+    current = null;
+    if (overview) {
+      $('title').textContent = 'Overzicht';
+      showOverview();
+      return;
+    }
+
+    type = view;
+    const withTables = usesTables(type);
+    $('title').textContent = withTables
+      ? `Welke ${LABELS[type].toLowerCase()} wil je oefenen?`
+      : LABELS[type];
+    $('tableOptions').hidden = !withTables;
+    $('bridgeOptions').hidden = withTables;
+    setTables(true);
+    $('bridge').checked = false;
+    $('answerForm').hidden = true;
+    $('next').disabled = false;
+    showMessage('');
+  }
+
+  function nextExercise() {
+    const exercise = session.next(type, {
+      tables: tableBoxes.filter(box => box.checked).map(box => Number(box.value)),
+      bridge: $('bridge').checked,
+    });
+    if (!exercise) {
+      showMessage('Je hebt geen tafels gekozen. Ik kan jou geen oefening geven.', 'bad');
+      return;
+    }
+    current = exercise;
+    $('question').textContent = exercise.question;
+    $('answer').value = '';
+    $('answer').disabled = false;
+    $('check').disabled = true;
+    $('answerForm').hidden = false;
+    $('next').disabled = true;
+    showMessage('');
+    $('answer').focus();
+  }
+
+  function checkAnswer(event) {
+    event.preventDefault();
+    if (!current || isSolved(current) || $('answer').value === '') return;
+
+    const answer = Number($('answer').value);
+    const correct = session.verify(current, answer);
+    showScore();
+    $('next').disabled = false;
+    if (correct) {
+      showMessage(`✔ Super. ${answer} is juist. Goed gedaan.`, 'good');
+      $('answer').disabled = true;
+      $('check').disabled = true;
+      $('next').focus(); // Enter then gives the next exercise.
+    } else {
+      showMessage(`✘ Jammer, ${answer} is niet juist, probeer misschien opnieuw.`, 'bad');
+      $('answer').focus();
+      $('answer').select();
+    }
+  }
+
+  function exportCsv() {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([toCsv(session.exercises)], { type: 'text/csv' }));
+    link.download = 'Resultaten.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  document.querySelector('nav').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) show(button.dataset.view);
+  });
+  $('checkAll').addEventListener('click', () => setTables(true));
+  $('uncheckAll').addEventListener('click', () => setTables(false));
+  $('next').addEventListener('click', nextExercise);
+  $('answerForm').addEventListener('submit', checkAnswer);
+  $('answer').addEventListener('input', () => {
+    $('answer').value = $('answer').value.replace(/[^0-9]/g, '');
+    $('check').disabled = $('answer').value === '';
+  });
+  $('export').addEventListener('click', exportCsv);
+
+  show('multiply');
+  showScore();
+})();
+</script>
+</body>
+</html>
