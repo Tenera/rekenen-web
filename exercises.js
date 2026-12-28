@@ -106,8 +106,12 @@
 
   const COLUMNS = ['Oefening', 'Vraag', 'Mijn oplossingen', 'Aantal pogingen', 'Resultaat'];
 
-  const toRow = x =>
-    [x.description, x.question, x.tries.join(', '), x.tries.length, isSolved(x) ? 'Goed' : 'Fout'];
+  function resultText(exercise) {
+    if (exercise.tries.length === 0) return 'Niet gemaakt';
+    return isSolved(exercise) ? 'Goed' : 'Fout';
+  }
+
+  const toRow = x => [x.description, x.question, x.tries.join(', '), x.tries.length, resultText(x)];
 
   // No quoting needed: no value can contain a semicolon, quote or line break.
   const toCsv = exercises =>

@@ -219,9 +219,11 @@
     $('rows').replaceChildren(...session.exercises.map(exercise => {
       const row = document.createElement('tr');
       row.append(...toRow(exercise).map(value => element('td', value)));
-      const solved = isSolved(exercise);
-      row.lastChild.className = solved ? 'good' : 'bad';
-      row.lastChild.prepend(solved ? '✔ ' : '✘ ');
+      if (exercise.tries.length > 0) {
+        const solved = isSolved(exercise);
+        row.lastChild.className = solved ? 'good' : 'bad';
+        row.lastChild.prepend(solved ? '✔ ' : '✘ ');
+      }
       return row;
     }));
   }
