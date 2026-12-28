@@ -100,6 +100,20 @@ test('wrong attempts count and a correct answer counts once', () => {
   assert.deepEqual(session.score, { correct: 1, attempts: 2, percentage: 50 });
 });
 
+test('checking the same wrong answer again does not count', () => {
+  const session = new Session();
+  const exercise = session.next('TE+E', { bridge: false });
+  const wrong = exercise.solution + 1;
+  assert.equal(session.verify(exercise, wrong), false);
+  assert.equal(session.verify(exercise, wrong), false);
+  assert.deepEqual(exercise.tries, [wrong]);
+  assert.equal(session.score.attempts, 1);
+
+  session.verify(exercise, wrong + 1);
+  session.verify(exercise, exercise.solution);
+  assert.deepEqual(session.score, { correct: 1, attempts: 3, percentage: 33 });
+});
+
 test('a repeated question is a new row, checked against itself', () => {
   const session = new Session();
   for (let i = 0; i < 100; i++) {

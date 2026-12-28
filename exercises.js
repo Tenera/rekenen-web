@@ -92,7 +92,8 @@
     }
 
     verify(exercise, answer) {
-      if (!isSolved(exercise)) exercise.tries.push(answer);
+      // Pressing Enter again on the same answer is not a new attempt.
+      if (!isSolved(exercise) && exercise.tries.at(-1) !== answer) exercise.tries.push(answer);
       return isSolved(exercise);
     }
 
