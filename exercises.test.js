@@ -90,7 +90,7 @@ test('no exercise without tables', () => {
 
 test('wrong attempts count and a correct answer counts once', () => {
   const session = new Session();
-  assert.deepEqual(session.score, { correct: 0, attempts: 0, percentage: 100 });
+  assert.deepEqual(session.score, { correct: 0, attempts: 0, percentage: 0 });
 
   const exercise = session.next('TE+E', { bridge: false });
   assert.equal(session.verify(exercise, exercise.solution + 1), false);

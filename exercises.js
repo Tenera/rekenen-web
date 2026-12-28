@@ -100,7 +100,7 @@
     get score() {
       const correct = this.exercises.filter(isSolved).length;
       const attempts = this.exercises.reduce((sum, x) => sum + x.tries.length, 0);
-      return { correct, attempts, percentage: attempts ? Math.floor(correct * 100 / attempts) : 100 };
+      return { correct, attempts, percentage: attempts ? Math.floor(correct * 100 / attempts) : 0 };
     }
   }
 
