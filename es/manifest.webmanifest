@@ -30,5 +30,89 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "../screenshots/es-wide.png",
+      "sizes": "1366x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Practicar cálculo: tablas de multiplicar, divisiones, sumas y restas hasta 100"
+    },
+    {
+      "src": "../screenshots/es-narrow.png",
+      "sizes": "720x1440",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Practicar cálculo: tablas de multiplicar, divisiones, sumas y restas hasta 100"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Multiplicaciones",
+      "url": "./#multiply",
+      "icons": [
+        {
+          "src": "../icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Divisiones",
+      "url": "./#divide",
+      "icons": [
+        {
+          "src": "../icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "DU + U",
+      "url": "./#TE+E",
+      "icons": [
+        {
+          "src": "../icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "DU + DU",
+      "url": "./#TE+TE",
+      "icons": [
+        {
+          "src": "../icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "DU - U",
+      "url": "./#TE-E",
+      "icons": [
+        {
+          "src": "../icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "DU - DU",
+      "url": "./#TE-TE",
+      "icons": [
+        {
+          "src": "../icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

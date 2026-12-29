@@ -428,7 +428,13 @@
   // Not available when the file is opened by double-click.
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 
-  show('multiply');
+  // The app's shortcuts open an exercise type directly, such as #divide.
+  function showFromAddress() {
+    const view = location.hash.slice(1);
+    show(Object.hasOwn(TEXTS.labels, view) ? view : 'multiply');
+  }
+  window.addEventListener('hashchange', showFromAddress);
+  showFromAddress();
   showScore();
 })();
 </script>

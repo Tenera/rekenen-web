@@ -167,3 +167,16 @@ test('every language has the same texts', () => {
 test('the pages are up to date with the template, texts and rules', () => {
   for (const [name, content] of Object.entries(build())) assert.equal(read(name), content, `${name}: run node build.js`);
 });
+
+test('the shortcuts and screenshots in every app manifest exist', () => {
+  const { readFileSync } = require('node:fs');
+  const { build } = require('./build.js');
+  for (const [name, content] of Object.entries(build()).filter(([name]) => name.endsWith('.webmanifest'))) {
+    const { screenshots, shortcuts } = JSON.parse(content);
+    assert.deepEqual(shortcuts.map(s => s.url), ['multiply', 'divide', 'TE+E', 'TE+TE', 'TE-E', 'TE-TE'].map(type => `./#${type}`));
+    for (const { src, sizes } of screenshots) {
+      const png = readFileSync(`${__dirname}/${src.replace('../', '')}`);
+      assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, sizes, `${name}: ${src}`);
+    }
+  }
+});

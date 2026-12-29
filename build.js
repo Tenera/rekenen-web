@@ -56,6 +56,10 @@ const manifest = (code, t) => JSON.stringify({
   categories: ['education', 'kids'],
   icons: [['192x192'], ['512x512'], ['512x512', 'maskable']].map(([sizes, purpose]) =>
     ({ src: `${t.path ? '../' : ''}icon-${sizes.split('x')[0]}.png`, sizes, type: 'image/png', ...(purpose && { purpose }) })),
+  screenshots: [['wide', '1366x768'], ['narrow', '720x1440']].map(([form_factor, sizes]) =>
+    ({ src: `${t.path ? '../' : ''}screenshots/${code}-${form_factor}.png`, sizes, type: 'image/png', form_factor, label: t.title })),
+  shortcuts: Object.entries(t.labels).map(([type, name]) =>
+    ({ name, url: `./#${type}`, icons: [{ src: `${t.path ? '../' : ''}icon-192.png`, sizes: '192x192', type: 'image/png' }] })),
 }, null, 2) + '\n';
 
 function build() {
