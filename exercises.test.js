@@ -150,4 +150,5 @@ test('index.html loads this version of exercises.js, not a cached older one', ()
   const read = name => readFileSync(`${__dirname}/${name}`, 'utf8').replaceAll('\r\n', '\n');
   const version = require('node:crypto').createHash('sha256').update(read('exercises.js')).digest('hex').slice(0, 8);
   assert.ok(read('index.html').includes(`src="exercises.js?v=${version}"`), `use exercises.js?v=${version} in index.html`);
+  assert.ok(read('sw.js').includes(`VERSION = '${version}'`), `use VERSION = '${version}' in sw.js`);
 });

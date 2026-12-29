@@ -51,11 +51,12 @@
     },
   };
 
+  const tablesText = tables => tables.length === ALL_TABLES.length ? '1-10' : tables.join(', ');
+
   function createTableExercise(type, tables) {
     const table = tables[random(0, tables.length - 1)];
     const factor = random(1, 10);
-    const chosen = tables.length === ALL_TABLES.length ? '1-10' : tables.join(', ');
-    const description = `${LABELS[type]} ${chosen}`;
+    const description = `${LABELS[type]} ${tablesText(tables)}`;
     return type === 'multiply'
       ? { description, question: `${table} x ${factor} =`, solution: table * factor, tries: [] }
       : { description, question: `${table * factor} / ${table} =`, solution: factor, tries: [] };
@@ -117,5 +118,5 @@
   const toCsv = exercises =>
     '\uFEFF' + [COLUMNS, ...exercises.map(toRow)].map(row => row.join(';') + '\r\n').join('');
 
-  globalThis.Rekenen = { ALL_TABLES, COLUMNS, LABELS, Session, createExercise, isSolved, toCsv, toRow, usesTables };
+  globalThis.Rekenen = { ALL_TABLES, COLUMNS, LABELS, Session, createExercise, isSolved, tablesText, toCsv, toRow, usesTables };
 })();

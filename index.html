@@ -3,8 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rekenen</title>
-<meta name="description" content="Oefen maaltafels, deeltafels, optellen en aftrekken. Gratis en zonder account.">
+<title>Rekenen oefenen: maaltafels, deeltafels, plus en min tot 100</title>
+<meta name="description" content="Oefen gratis maaltafels, deeltafels, optellen en aftrekken tot 100, met of zonder brug. Voor kinderen van de lagere school, zonder account of reclame.">
+<link rel="canonical" href="https://tenera.github.io/rekenen-web/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Rekenen oefenen: maaltafels, deeltafels, plus en min tot 100">
+<meta property="og:description" content="Oefen gratis maaltafels, deeltafels, optellen en aftrekken tot 100, met of zonder brug. Voor kinderen van de lagere school, zonder account of reclame.">
+<meta property="og:url" content="https://tenera.github.io/rekenen-web/">
+<meta property="og:image" content="https://tenera.github.io/rekenen-web/icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rekenen",
+  "url": "https://tenera.github.io/rekenen-web/",
+  "description": "Oefen gratis maaltafels, deeltafels, optellen en aftrekken tot 100, met of zonder brug. Voor kinderen van de lagere school, zonder account of reclame.",
+  "inLanguage": "nl",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  }
+}
+</script>
+<meta name="theme-color" content="#12344f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%2312344f' d='M0 0h32v32H0z'/><path fill='none' stroke='%23a8d8f5' stroke-width='2' d='M4 5h24v22H4zM4 12h24M4 20h24'/><g fill='%23ffc83d'><circle cx='10' cy='12' r='3'/><circle cx='17' cy='12' r='3'/><circle cx='10' cy='20' r='3'/></g></svg>">
 <style>
   @font-face { font-family: Viga; src: url(Viga-Regular.ttf); font-display: swap; }
@@ -49,6 +81,14 @@
   #work { flex: 1 1 26rem; min-width: 0; }
 
   fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+  #tableOptions { margin: 0 0 1.5rem; }
+  #tableOptions[open] summary { margin-bottom: .75rem; }
+  summary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; min-height: 44px; font-size: 1.25rem; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .toggle { margin-left: .5rem; padding: .3rem 1rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-family: Viga, system-ui, sans-serif; font-size: 1rem; }
+  .toggle::before { content: "Wijzig"; }
+  [open] .toggle::before { content: "Klaar"; }
+  summary:hover .toggle { background: var(--line); }
   #tables { display: grid; grid-template-columns: repeat(5, minmax(0, 4rem)); gap: .5rem; margin-top: .75rem; }
   .tile {
     position: relative; display: grid; place-items: center; min-height: 52px; border: 2px solid var(--ink);
@@ -77,6 +117,12 @@
   #meter { display: flex; align-items: flex-end; width: 48px; height: 150px; border-radius: 6px; background: var(--bad); overflow: hidden; }
   #fill { width: 100%; height: 0; background: #2f8a3c; transition: height .35s ease-out; }
 
+  #about { max-width: 68rem; margin: 2rem auto 0; padding: 2rem 1.25rem 3rem; border-top: 2px solid var(--ink); background: #fff; }
+  #about > * { max-width: 42rem; }
+  #about h2 { margin: 0 0 .75rem; font-size: 1.5rem; }
+  #about h3 { margin: 1.5rem 0 .25rem; font-size: 1.125rem; }
+  #about p { margin: 0 0 .75rem; }
+
   .scroll { overflow-x: auto; margin-top: 1.25rem; }
   table { border-collapse: collapse; background: #fff; }
   th, td { padding: .6rem .9rem; border: 1px solid #9db4c5; text-align: left; white-space: nowrap; }
@@ -85,6 +131,7 @@
   td.good { color: var(--good); font-weight: 600; }
   td.bad { color: var(--bad); font-weight: 600; }
 
+  @media (min-width: 40.01rem) { #tables { grid-template-columns: repeat(10, minmax(0, 3.5rem)); } }
   @media (max-width: 40rem) {
     .bar { padding: .6rem .75rem .75rem; }
     .brand { font-size: 1.25rem; }
@@ -125,11 +172,12 @@
 
   <div id="practice">
     <div id="work">
-      <fieldset id="tableOptions" aria-labelledby="title">
+      <details id="tableOptions">
+        <summary>Tafels: <span id="chosen"></span> <span class="toggle"></span></summary>
         <button type="button" class="quiet" id="checkAll">Kies alles</button>
         <button type="button" class="quiet" id="uncheckAll">Kies geen enkele</button>
-        <div id="tables"></div>
-      </fieldset>
+        <div id="tables" role="group" aria-label="Tafels"></div>
+      </details>
       <fieldset id="bridgeOptions" aria-labelledby="title">
         <label class="check"><input type="checkbox" id="bridge"> Met brug</label>
       </fieldset>
@@ -167,11 +215,29 @@
   </div>
 </main>
 
-<script src="exercises.js?v=cf33b51e"></script>
+<section id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">Gratis rekenen oefenen</h2>
+  <p>Met Rekenen oefenen kinderen van de lagere school de maaltafels, de deeltafels en het optellen en aftrekken tot 100. De oefeningen passen vooral bij het tweede en derde leerjaar, of groep 4 en 5 in Nederland.</p>
+
+  <h3>Maaltafels en deeltafels oefenen</h3>
+  <p>Kies zelf welke tafels van 1 tot 10 je wilt oefenen: allemaal, of alleen de moeilijke. Je krijgt keersommen zoals 6&nbsp;x&nbsp;7 en deelsommen zoals 42&nbsp;/&nbsp;6.</p>
+
+  <h3>Optellen en aftrekken tot 100</h3>
+  <p>T staat voor tientallen en E voor eenheden. TE&nbsp;+&nbsp;E is dus een som zoals 25&nbsp;+&nbsp;4, en TE&nbsp;-&nbsp;TE een som zoals 67&nbsp;-&nbsp;25.</p>
+
+  <h3>Wat betekent "met brug"?</h3>
+  <p>Bij een oefening met brug ga je over het tiental. Bij 27&nbsp;+&nbsp;5 maken de eenheden samen meer dan 10, en bij 32&nbsp;-&nbsp;5 moet je een tiental aanbreken. Zonder brug hoef je geen tiental te maken of aan te breken.</p>
+
+  <h3>Voor ouders en leerkrachten</h3>
+  <p>In het overzicht zie je elke oefening met alle pogingen, en je kunt de resultaten bewaren voor Excel. Er is geen account nodig en er is geen reclame. De antwoorden blijven op het toestel en verdwijnen als je de pagina sluit.</p>
+  <p>Rekenen werkt op computer, tablet en telefoon. Je kunt het ook als app installeren via het menu van je browser, en dan zonder internet oefenen.</p>
+</section>
+
+<script src="exercises.js?v=f8727041"></script>
 <script>
 (() => {
   'use strict';
-  const { ALL_TABLES, COLUMNS, LABELS, Session, isSolved, toCsv, toRow, usesTables } = Rekenen;
+  const { ALL_TABLES, COLUMNS, LABELS, Session, isSolved, tablesText, toCsv, toRow, usesTables } = Rekenen;
   const $ = id => document.getElementById(id);
   const session = new Session();
   let type;
@@ -199,7 +265,12 @@
   }));
 
   const tableBoxes = [...$('tables').querySelectorAll('input')];
-  const setTables = checked => tableBoxes.forEach(box => { box.checked = checked; });
+  const chosenTables = () => tableBoxes.filter(box => box.checked).map(box => Number(box.value));
+  const showChosen = () => { $('chosen').textContent = tablesText(chosenTables()) || 'geen'; };
+  function setTables(checked) {
+    tableBoxes.forEach(box => { box.checked = checked; });
+    showChosen();
+  }
 
   function showMessage(text, className = '') {
     $('message').textContent = text;
@@ -244,9 +315,8 @@
 
     type = view;
     const withTables = usesTables(type);
-    $('title').textContent = withTables
-      ? `Welke ${LABELS[type].toLowerCase()} wil je oefenen?`
-      : LABELS[type];
+    $('title').textContent = LABELS[type];
+    $('tableOptions').open = false;
     $('tableOptions').hidden = !withTables;
     $('bridgeOptions').hidden = withTables;
     setTables(true);
@@ -258,9 +328,10 @@
 
   function nextExercise() {
     const exercise = session.next(type, {
-      tables: tableBoxes.filter(box => box.checked).map(box => Number(box.value)),
+      tables: chosenTables(),
       bridge: $('bridge').checked,
     });
+    $('tableOptions').open = !exercise;
     if (!exercise) {
       showMessage('Je hebt geen tafels gekozen. Ik kan jou geen oefening geven.', 'bad');
       return;
@@ -308,6 +379,7 @@
     const button = event.target.closest('button');
     if (button) show(button.dataset.view);
   });
+  $('tables').addEventListener('change', showChosen);
   $('checkAll').addEventListener('click', () => setTables(true));
   $('uncheckAll').addEventListener('click', () => setTables(false));
   $('next').addEventListener('click', nextExercise);
@@ -317,6 +389,9 @@
     $('check').disabled = $('answer').value === '';
   });
   $('export').addEventListener('click', exportCsv);
+
+  // Not available when the file is opened by double-click.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 
   show('multiply');
   showScore();
