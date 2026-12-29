@@ -51,7 +51,7 @@ function page(code, template, version) {
 }
 
 const manifest = (code, t) => JSON.stringify({
-  id: `/rekenen-web/${t.path}`, name: t.name, short_name: t.name, description: t.description, lang: code,
+  id: `/${t.path}`, name: t.name, short_name: t.name, description: t.description, lang: code,
   start_url: './', scope: t.path ? '../' : './', display: 'standalone', background_color: '#f7fbfe', theme_color: '#12344f',
   categories: ['education', 'kids'],
   icons: [['192x192'], ['512x512'], ['512x512', 'maskable']].map(([sizes, purpose]) =>

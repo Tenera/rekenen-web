@@ -1,5 +1,5 @@
 // All visible texts. {n} is the child's answer. After a change, run: node build.js
-const URL = 'https://tenera.github.io/rekenen-web/';
+const URL = 'https://rekenen.tenera-it.be/';
 
 module.exports = {
   URL,
