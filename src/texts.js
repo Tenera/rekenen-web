@@ -31,7 +31,7 @@ module.exports = {
     fr: {
       path: 'fr/', locale: 'fr_BE', language: 'Français', name: 'Calcul',
       title: 'Exercices de calcul : tables de multiplication, divisions, additions et soustractions',
-      description: "Exerce gratuitement les tables de multiplication, les divisions, les additions et les soustractions jusqu'à 100. Pour les enfants de l'école primaire, sans compte ni publicité.",
+      description: "Entraîne-toi gratuitement aux tables de multiplication, aux divisions, aux additions et aux soustractions jusqu'à 100. Pour les enfants de l'école primaire, sans compte ni publicité.",
       menu: 'Exercices', languageMenu: 'Langue', tables: 'Tables', none: 'aucune', change: 'Modifier', done: 'Terminé',
       all: 'Tout choisir', clear: 'Ne rien choisir', bridge: 'Avec passage de la dizaine',
       next: "Donne-moi un exercice, s'il te plaît", check: 'Est-ce juste ?', score: 'Score', overview: 'Résultats', export: 'Exporter',

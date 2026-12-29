@@ -2,7 +2,7 @@
   "id": "/rekenen-web/fr/",
   "name": "Calcul",
   "short_name": "Calcul",
-  "description": "Exerce gratuitement les tables de multiplication, les divisions, les additions et les soustractions jusqu'à 100. Pour les enfants de l'école primaire, sans compte ni publicité.",
+  "description": "Entraîne-toi gratuitement aux tables de multiplication, aux divisions, aux additions et aux soustractions jusqu'à 100. Pour les enfants de l'école primaire, sans compte ni publicité.",
   "lang": "fr",
   "start_url": "./",
   "scope": "../",
