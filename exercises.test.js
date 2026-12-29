@@ -114,11 +114,12 @@ test('checking the same wrong answer again does not count', () => {
   assert.deepEqual(session.score, { correct: 1, attempts: 3, percentage: 33 });
 });
 
-test('an unanswered exercise does not change the score', () => {
+test('an unanswered exercise is not in the results or the score', () => {
   const session = new Session();
   const exercise = session.next('TE+E', { bridge: false });
   session.verify(exercise, exercise.solution);
   session.next('TE+E', { bridge: false });
+  assert.deepEqual(session.answered, [exercise]);
   assert.deepEqual(session.score, { correct: 1, attempts: 1, percentage: 100 });
 });
 
@@ -137,13 +138,11 @@ test('CSV opens in Excel with Belgian settings', () => {
   const csv = toCsv([
     { description: 'TE - TE met brug', question: '67 - 28 =', solution: 39, tries: [28, 29, 39] },
     { description: 'Deeltafels 5', question: '10 / 5 =', solution: 2, tries: [3] },
-    { description: 'Maaltafels 6, 7', question: '6 x 7 =', solution: 42, tries: [] },
   ]);
   assert.equal(csv,
     '\uFEFFOefening;Vraag;Mijn oplossingen;Aantal pogingen;Resultaat\r\n' +
     'TE - TE met brug;67 - 28 =;28, 29, 39;3;Goed\r\n' +
-    'Deeltafels 5;10 / 5 =;3;1;Fout\r\n' +
-    'Maaltafels 6, 7;6 x 7 =;;0;Niet gemaakt\r\n');
+    'Deeltafels 5;10 / 5 =;3;1;Fout\r\n');
 });
 
 test('index.html loads this version of exercises.js, not a cached older one', () => {

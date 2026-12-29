@@ -97,6 +97,10 @@
       return isSolved(exercise);
     }
 
+    get answered() {
+      return this.exercises.filter(x => x.tries.length > 0);
+    }
+
     get score() {
       const correct = this.exercises.filter(isSolved).length;
       const attempts = this.exercises.reduce((sum, x) => sum + x.tries.length, 0);
@@ -106,12 +110,8 @@
 
   const COLUMNS = ['Oefening', 'Vraag', 'Mijn oplossingen', 'Aantal pogingen', 'Resultaat'];
 
-  function resultText(exercise) {
-    if (exercise.tries.length === 0) return 'Niet gemaakt';
-    return isSolved(exercise) ? 'Goed' : 'Fout';
-  }
-
-  const toRow = x => [x.description, x.question, x.tries.join(', '), x.tries.length, resultText(x)];
+  const toRow = x =>
+    [x.description, x.question, x.tries.join(', '), x.tries.length, isSolved(x) ? 'Goed' : 'Fout'];
 
   // No quoting needed: no value can contain a semicolon, quote or line break.
   const toCsv = exercises =>
