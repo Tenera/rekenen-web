@@ -6,6 +6,13 @@
 <title>Rekenen oefenen: maaltafels, deeltafels, plus en min tot 100</title>
 <meta name="description" content="Oefen gratis maaltafels, deeltafels, optellen en aftrekken tot 100, met of zonder brug. Voor kinderen van de lagere school, zonder account of reclame.">
 <link rel="canonical" href="https://tenera.github.io/rekenen-web/">
+<link rel="alternate" hreflang="nl" href="https://tenera.github.io/rekenen-web/">
+<link rel="alternate" hreflang="fr" href="https://tenera.github.io/rekenen-web/fr/">
+<link rel="alternate" hreflang="de" href="https://tenera.github.io/rekenen-web/de/">
+<link rel="alternate" hreflang="en" href="https://tenera.github.io/rekenen-web/en/">
+<link rel="alternate" hreflang="es" href="https://tenera.github.io/rekenen-web/es/">
+<link rel="alternate" hreflang="it" href="https://tenera.github.io/rekenen-web/it/">
+<link rel="alternate" hreflang="x-default" href="https://tenera.github.io/rekenen-web/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="Rekenen oefenen: maaltafels, deeltafels, plus en min tot 100">
@@ -69,10 +76,19 @@
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; max-width: 68rem; margin: 0 auto; padding: .75rem 1.25rem; }
   .brand { display: flex; align-items: center; gap: .6rem; font-size: 1.5rem; }
   .brand svg { width: 2.25rem; height: 2.25rem; }
-  nav { display: flex; flex-wrap: wrap; gap: .4rem; }
-  nav button { min-height: 48px; padding: .25rem .8rem; border-color: transparent; background: var(--blue); color: #fff; font-size: 1.05rem; }
-  nav button:hover:enabled { background: #2b6a9c; }
-  nav button[aria-current]:enabled { background: var(--sky); color: var(--ink); }
+  #menu { display: flex; flex-wrap: wrap; gap: .4rem; }
+  #menu button { min-height: 48px; padding: .25rem .8rem; border-color: transparent; background: var(--blue); color: #fff; font-size: 1.05rem; }
+  #menu button:hover:enabled { background: #2b6a9c; }
+  #menu button[aria-current]:enabled { background: var(--sky); color: var(--ink); }
+  #languages { position: relative; order: 1; margin-left: auto; }
+  #languages summary { padding: 0 .75rem; border-radius: 10px; font-size: 1rem; }
+  #languages summary::after { content: "▾"; }
+  #languages summary:hover, #languages[open] summary { background: var(--blue); }
+  #languages nav { position: absolute; right: 0; z-index: 1; min-width: 10rem; margin-top: .25rem; padding: .35rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+  #languages a { display: flex; align-items: center; min-height: 44px; padding: 0 .75rem; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  #languages a:hover { background: var(--line); }
+  #languages a[aria-current] { background: var(--sky); }
+  #languages a:focus-visible { outline-color: #d9480f; }
   header :focus-visible { outline-color: var(--bead); }
 
   main { max-width: 68rem; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
@@ -133,13 +149,14 @@
 
   @media (min-width: 40.01rem) { #tables { grid-template-columns: repeat(10, minmax(0, 3.5rem)); } }
   @media (max-width: 40rem) {
-    .bar { padding: .6rem .75rem .75rem; }
+    .bar { gap: .4rem .5rem; padding: .4rem .75rem .75rem; }
     .brand { font-size: 1.25rem; }
+    #languages { order: 0; }
     .brand svg { width: 1.75rem; height: 1.75rem; }
-    nav { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
-    nav button { padding: .25rem; font-size: 1rem; }
-    nav button:nth-child(-n+2) { grid-column: span 2; }
-    nav button:last-child { grid-column: 1 / -1; }
+    #menu { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+    #menu button { padding: .25rem; font-size: 1rem; }
+    #menu button:nth-child(-n+2) { grid-column: span 2; }
+    #menu button:last-child { grid-column: 1 / -1; }
     main { padding: 1.25rem 1rem 2rem; }
     h1 { font-size: 1.6rem; }
     #practice { gap: 1.5rem; }
@@ -155,7 +172,18 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#a8d8f5" stroke-width="2" d="M2 3h28v26H2zM2 11h28M2 21h28"/><g fill="#ffc83d"><circle cx="8" cy="11" r="3.5"/><circle cx="16" cy="11" r="3.5"/><circle cx="8" cy="21" r="3.5"/></g><g fill="#a8d8f5"><circle cx="24" cy="11" r="3.5"/><circle cx="24" cy="21" r="3.5"/></g></svg>
   Rekenen
 </div>
-<nav aria-label="Oefeningen">
+<details id="languages">
+  <summary aria-label="Taal: Nederlands">Nederlands</summary>
+  <nav aria-label="Taal">
+    <a href="./" lang="nl" hreflang="nl" aria-current="page">Nederlands</a>
+    <a href="fr/" lang="fr" hreflang="fr">Français</a>
+    <a href="de/" lang="de" hreflang="de">Deutsch</a>
+    <a href="en/" lang="en" hreflang="en">English</a>
+    <a href="es/" lang="es" hreflang="es">Español</a>
+    <a href="it/" lang="it" hreflang="it">Italiano</a>
+  </nav>
+</details>
+<nav id="menu" aria-label="Oefeningen">
   <button type="button" data-view="multiply">Maaltafels</button>
   <button type="button" data-view="divide">Deeltafels</button>
   <button type="button" data-view="TE+E">TE + E</button>
@@ -168,7 +196,7 @@
 </header>
 
 <main>
-  <h1 id="title"></h1>
+  <h1 id="title">Maaltafels</h1>
 
   <div id="practice">
     <div id="work">
@@ -220,26 +248,27 @@
   <p>Met Rekenen oefenen kinderen van de lagere school de maaltafels, de deeltafels en het optellen en aftrekken tot 100. De oefeningen passen vooral bij het tweede en derde leerjaar, of groep 4 en 5 in Nederland.</p>
 
   <h3>Maaltafels en deeltafels oefenen</h3>
-  <p>Kies zelf welke tafels van 1 tot 10 je wilt oefenen: allemaal, of alleen de moeilijke. Je krijgt keersommen zoals 6&nbsp;x&nbsp;7 en deelsommen zoals 42&nbsp;/&nbsp;6.</p>
+  <p>Kies zelf welke tafels van 1 tot 10 je wilt oefenen: allemaal, of alleen de moeilijke. Je krijgt keersommen zoals 6 x 7 en deelsommen zoals 42 / 6.</p>
 
   <h3>Optellen en aftrekken tot 100</h3>
-  <p>T staat voor tientallen en E voor eenheden. TE&nbsp;+&nbsp;E is dus een som zoals 25&nbsp;+&nbsp;4, en TE&nbsp;-&nbsp;TE een som zoals 67&nbsp;-&nbsp;25.</p>
+  <p>T staat voor tientallen en E voor eenheden. TE + E is dus een som zoals 25 + 4, en TE -⁠ TE een som zoals 67 -⁠ 25.</p>
 
-  <h3>Wat betekent "met brug"?</h3>
-  <p>Bij een oefening met brug ga je over het tiental. Bij 27&nbsp;+&nbsp;5 maken de eenheden samen meer dan 10, en bij 32&nbsp;-&nbsp;5 moet je een tiental aanbreken. Zonder brug hoef je geen tiental te maken of aan te breken.</p>
+  <h3>Wat betekent &quot;met brug&quot;?</h3>
+  <p>Bij een oefening met brug ga je over het tiental. Bij 27 + 5 maken de eenheden samen meer dan 10, en bij 32 -⁠ 5 moet je een tiental aanbreken. Zonder brug hoef je geen tiental te maken of aan te breken.</p>
 
   <h3>Voor ouders en leerkrachten</h3>
   <p>In het overzicht zie je elke oefening met alle pogingen, en je kunt de resultaten bewaren voor Excel. Er is geen account nodig en er is geen reclame. De antwoorden blijven op het toestel en verdwijnen als je de pagina sluit.</p>
   <p>Rekenen werkt op computer, tablet en telefoon. Je kunt het ook als app installeren via het menu van je browser, en dan zonder internet oefenen.</p>
 </section>
 
-<script src="exercises.js?v=f8727041"></script>
+<script src="exercises.js?v=398507e7"></script>
 <script>
 (() => {
   'use strict';
-  const { ALL_TABLES, COLUMNS, LABELS, Session, isSolved, tablesText, toCsv, toRow, usesTables } = Rekenen;
+  const { ALL_TABLES, Session, isSolved, tablesText, toCsv, toRow, usesTables } = Rekenen;
+  const TEXTS = {"menu":"Oefeningen","languageMenu":"Taal","tables":"Tafels","none":"geen","change":"Wijzig","done":"Klaar","all":"Kies alles","clear":"Kies geen enkele","bridge":"Met brug","next":"Geef mij een oefening, alsjeblieft","check":"Is het juist?","score":"Score","overview":"Overzicht","export":"Exporteren","empty":"Je hebt nog geen oefeningen gemaakt. Kies hierboven een oefening.","good":"Super. {n} is juist. Goed gedaan.","bad":"Jammer, {n} is niet juist, probeer misschien opnieuw.","noTables":"Je hebt geen tafels gekozen. Ik kan jou geen oefening geven.","leave":"Als je van taal verandert, verdwijnen je resultaten. Wil je doorgaan?","labels":{"multiply":"Maaltafels","divide":"Deeltafels","TE+E":"TE + E","TE+TE":"TE + TE","TE-E":"TE - E","TE-TE":"TE - TE"},"multiplySign":"x","divideSign":"/","withBridge":"met brug","columns":["Oefening","Vraag","Mijn oplossingen","Aantal pogingen","Resultaat"],"right":"Goed","wrong":"Fout","file":"Resultaten.csv","separator":";"};
   const $ = id => document.getElementById(id);
-  const session = new Session();
+  const session = new Session(TEXTS);
   let type;
   let current = null;
 
@@ -258,7 +287,7 @@
     label.prepend(box);
     $('tables').append(label);
   }
-  $('columns').append(...COLUMNS.map(name => {
+  $('columns').append(...TEXTS.columns.map(name => {
     const header = element('th', name);
     header.scope = 'col';
     return header;
@@ -266,7 +295,7 @@
 
   const tableBoxes = [...$('tables').querySelectorAll('input')];
   const chosenTables = () => tableBoxes.filter(box => box.checked).map(box => Number(box.value));
-  const showChosen = () => { $('chosen').textContent = tablesText(chosenTables()) || 'geen'; };
+  const showChosen = () => { $('chosen').textContent = tablesText(chosenTables()) || TEXTS.none; };
   function setTables(checked) {
     tableBoxes.forEach(box => { box.checked = checked; });
     showChosen();
@@ -290,7 +319,7 @@
     $('results').hidden = !hasExercises;
     $('rows').replaceChildren(...session.answered.map(exercise => {
       const row = document.createElement('tr');
-      row.append(...toRow(exercise).map(value => element('td', value)));
+      row.append(...toRow(exercise, TEXTS).map(value => element('td', value)));
       const solved = isSolved(exercise);
       row.lastChild.className = solved ? 'good' : 'bad';
       row.lastChild.prepend(solved ? '✔ ' : '✘ ');
@@ -299,7 +328,7 @@
   }
 
   function show(view) {
-    for (const button of document.querySelectorAll('nav button')) {
+    for (const button of document.querySelectorAll('#menu button')) {
       if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     }
@@ -308,14 +337,14 @@
     $('overview').hidden = !overview;
     current = null;
     if (overview) {
-      $('title').textContent = 'Overzicht';
+      $('title').textContent = TEXTS.overview;
       showOverview();
       return;
     }
 
     type = view;
     const withTables = usesTables(type);
-    $('title').textContent = LABELS[type];
+    $('title').textContent = TEXTS.labels[type];
     $('tableOptions').open = false;
     $('tableOptions').hidden = !withTables;
     $('bridgeOptions').hidden = withTables;
@@ -333,7 +362,7 @@
     });
     $('tableOptions').open = !exercise;
     if (!exercise) {
-      showMessage('Je hebt geen tafels gekozen. Ik kan jou geen oefening geven.', 'bad');
+      showMessage(TEXTS.noTables, 'bad');
       return;
     }
     current = exercise;
@@ -356,12 +385,12 @@
     showScore();
     $('next').disabled = false;
     if (correct) {
-      showMessage(`✔ Super. ${answer} is juist. Goed gedaan.`, 'good');
+      showMessage(`✔ ${TEXTS.good.replace('{n}', answer)}`, 'good');
       $('answer').disabled = true;
       $('check').disabled = true;
       $('next').focus(); // Enter then gives the next exercise.
     } else {
-      showMessage(`✘ Jammer, ${answer} is niet juist, probeer misschien opnieuw.`, 'bad');
+      showMessage(`✘ ${TEXTS.bad.replace('{n}', answer)}`, 'bad');
       $('answer').focus();
       $('answer').select();
     }
@@ -369,17 +398,23 @@
 
   function exportCsv() {
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([toCsv(session.answered)], { type: 'text/csv' }));
-    link.download = 'Resultaten.csv';
+    link.href = URL.createObjectURL(new Blob([toCsv(session.answered, TEXTS)], { type: 'text/csv' }));
+    link.download = TEXTS.file;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
 
-  document.querySelector('nav').addEventListener('click', event => {
+  $('menu').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (button) show(button.dataset.view);
   });
   $('tables').addEventListener('change', showChosen);
+  document.addEventListener('click', event => {
+    if (!$('languages').contains(event.target)) $('languages').open = false;
+  });
+  $('languages').addEventListener('click', event => {
+    if (event.target.closest('a') && session.answered.length > 0 && !confirm(TEXTS.leave)) event.preventDefault();
+  });
   $('checkAll').addEventListener('click', () => setTables(true));
   $('uncheckAll').addEventListener('click', () => setTables(false));
   $('next').addEventListener('click', nextExercise);

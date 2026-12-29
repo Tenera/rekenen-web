@@ -2,13 +2,17 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 require('./exercises.js');
 
+const { build, read } = require('./build.js');
+const { languages } = require('./src/texts.js');
+
 const { ALL_TABLES, createExercise, Session, toCsv } = globalThis.Rekenen;
+const { nl, en } = languages;
 
 const DRAWS = 5000;
 
 function draw(type, options) {
   return Array.from({ length: DRAWS }, () => {
-    const exercise = createExercise(type, options);
+    const exercise = createExercise(type, options, nl);
     const [, a, operator, b] = exercise.question.match(/^(\d+) (\S) (\d+) =$/);
     return {
       a: Number(a), operator, b: Number(b), solution: exercise.solution,
@@ -76,20 +80,20 @@ test('deeltafels use only the chosen tables', () => {
 });
 
 test('description records the options used', () => {
-  assert.equal(createExercise('multiply', { tables: [6, 7] }).description, 'Maaltafels 6, 7');
-  assert.equal(createExercise('divide', { tables: ALL_TABLES }).description, 'Deeltafels 1-10');
-  assert.equal(createExercise('TE+TE', { bridge: true }).description, 'TE + TE met brug');
-  assert.equal(createExercise('TE+TE', { bridge: false }).description, 'TE + TE');
+  assert.equal(createExercise('multiply', { tables: [6, 7] }, nl).description, 'Maaltafels 6, 7');
+  assert.equal(createExercise('divide', { tables: ALL_TABLES }, nl).description, 'Deeltafels 1-10');
+  assert.equal(createExercise('TE+TE', { bridge: true }, nl).description, 'TE + TE met brug');
+  assert.equal(createExercise('TE+TE', { bridge: false }, nl).description, 'TE + TE');
 });
 
 test('no exercise without tables', () => {
-  const session = new Session();
+  const session = new Session(nl);
   assert.equal(session.next('multiply', { tables: [] }), null);
   assert.equal(session.exercises.length, 0);
 });
 
 test('wrong attempts count and a correct answer counts once', () => {
-  const session = new Session();
+  const session = new Session(nl);
   assert.deepEqual(session.score, { correct: 0, attempts: 0, percentage: 0 });
 
   const exercise = session.next('TE+E', { bridge: false });
@@ -101,7 +105,7 @@ test('wrong attempts count and a correct answer counts once', () => {
 });
 
 test('checking the same wrong answer again does not count', () => {
-  const session = new Session();
+  const session = new Session(nl);
   const exercise = session.next('TE+E', { bridge: false });
   const wrong = exercise.solution + 1;
   assert.equal(session.verify(exercise, wrong), false);
@@ -115,7 +119,7 @@ test('checking the same wrong answer again does not count', () => {
 });
 
 test('an unanswered exercise is not in the results or the score', () => {
-  const session = new Session();
+  const session = new Session(nl);
   const exercise = session.next('TE+E', { bridge: false });
   session.verify(exercise, exercise.solution);
   session.next('TE+E', { bridge: false });
@@ -124,7 +128,7 @@ test('an unanswered exercise is not in the results or the score', () => {
 });
 
 test('a repeated question is a new row, checked against itself', () => {
-  const session = new Session();
+  const session = new Session(nl);
   for (let i = 0; i < 100; i++) {
     const exercise = session.next('multiply', { tables: [3] });
     assert.equal(session.exercises.at(-1), exercise);
@@ -138,17 +142,28 @@ test('CSV opens in Excel with Belgian settings', () => {
   const csv = toCsv([
     { description: 'TE - TE met brug', question: '67 - 28 =', solution: 39, tries: [28, 29, 39] },
     { description: 'Deeltafels 5', question: '10 / 5 =', solution: 2, tries: [3] },
-  ]);
+  ], nl);
   assert.equal(csv,
     '\uFEFFOefening;Vraag;Mijn oplossingen;Aantal pogingen;Resultaat\r\n' +
     'TE - TE met brug;67 - 28 =;28, 29, 39;3;Goed\r\n' +
     'Deeltafels 5;10 / 5 =;3;1;Fout\r\n');
 });
 
-test('index.html loads this version of exercises.js, not a cached older one', () => {
-  const { readFileSync } = require('node:fs');
-  const read = name => readFileSync(`${__dirname}/${name}`, 'utf8').replaceAll('\r\n', '\n');
-  const version = require('node:crypto').createHash('sha256').update(read('exercises.js')).digest('hex').slice(0, 8);
-  assert.ok(read('index.html').includes(`src="exercises.js?v=${version}"`), `use exercises.js?v=${version} in index.html`);
-  assert.ok(read('sw.js').includes(`VERSION = '${version}'`), `use VERSION = '${version}' in sw.js`);
+test('CSV with commas quotes the values that contain one', () => {
+  const csv = toCsv([{ description: 'Times tables 6, 7', question: '6 × 7 =', solution: 42, tries: [41, 42] }], en);
+  assert.equal(csv, '\uFEFFExercise,Question,My answers,Attempts,Result\r\n"Times tables 6, 7",6 × 7 =,"41, 42",2,Correct\r\n');
+});
+
+test('every language has the same texts', () => {
+  const shape = value => Array.isArray(value) ? value.map(shape)
+    : typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, shape(value[key])]))
+    : typeof value;
+  for (const [code, texts] of Object.entries(languages)) {
+    assert.deepEqual(shape(texts), shape(nl), code);
+    assert.ok(texts.good.includes('{n}') && texts.bad.includes('{n}'), code);
+  }
+});
+
+test('the pages are up to date with the template, texts and rules', () => {
+  for (const [name, content] of Object.entries(build())) assert.equal(read(name), content, `${name}: run node build.js`);
 });

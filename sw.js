@@ -1,9 +1,13 @@
-// Same value as exercises.js?v= in index.html; a test keeps them equal.
-const VERSION = 'f8727041';
+// Both set by build.js: the version of exercises.js, and the page of every language.
+const VERSION = '398507e7';
+const PAGES = ['./', 'fr/', 'de/', 'en/', 'es/', 'it/'];
 // Other projects on this origin share the cache storage, hence the prefix.
 const PREFIX = 'rekenen-web-';
 const CACHE = PREFIX + VERSION;
-const FILES = ['./', `exercises.js?v=${VERSION}`, 'Viga-Regular.ttf', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const FILES = [
+  ...PAGES, ...PAGES.map(page => `${page}manifest.webmanifest`),
+  `exercises.js?v=${VERSION}`, 'Viga-Regular.ttf', 'icon-192.png', 'icon-512.png',
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
@@ -27,7 +31,7 @@ async function respond(request) {
     if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {
-    const saved = await cache.match(request) ?? (request.mode === 'navigate' && await cache.match('./'));
+    const saved = await cache.match(request) ?? (request.mode === 'navigate' && await cache.match(new URL('.', request.url)));
     if (saved) return saved;
     throw error;
   }

@@ -4,15 +4,6 @@
 
   const ALL_TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-  const LABELS = {
-    multiply: 'Maaltafels',
-    divide: 'Deeltafels',
-    'TE+E': 'TE + E',
-    'TE+TE': 'TE + TE',
-    'TE-E': 'TE - E',
-    'TE-TE': 'TE - TE',
-  };
-
   // Both ends included.
   const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -53,22 +44,22 @@
 
   const tablesText = tables => tables.length === ALL_TABLES.length ? '1-10' : tables.join(', ');
 
-  function createTableExercise(type, tables) {
+  function createTableExercise(type, tables, texts) {
     const table = tables[random(0, tables.length - 1)];
     const factor = random(1, 10);
-    const description = `${LABELS[type]} ${tablesText(tables)}`;
+    const description = `${texts.labels[type]} ${tablesText(tables)}`;
     return type === 'multiply'
-      ? { description, question: `${table} x ${factor} =`, solution: table * factor, tries: [] }
-      : { description, question: `${table * factor} / ${table} =`, solution: factor, tries: [] };
+      ? { description, question: `${table} ${texts.multiplySign} ${factor} =`, solution: table * factor, tries: [] }
+      : { description, question: `${table * factor} ${texts.divideSign} ${table} =`, solution: factor, tries: [] };
   }
 
-  function createExercise(type, { tables, bridge }) {
-    if (usesTables(type)) return createTableExercise(type, tables);
+  function createExercise(type, { tables, bridge }, texts) {
+    if (usesTables(type)) return createTableExercise(type, tables, texts);
 
     const [a, b] = NUMBERS[type](bridge);
     const adding = type.includes('+');
     return {
-      description: LABELS[type] + (bridge ? ' met brug' : ''),
+      description: texts.labels[type] + (bridge ? ` ${texts.withBridge}` : ''),
       question: `${a} ${adding ? '+' : '-'} ${b} =`,
       solution: adding ? a + b : a - b,
       tries: [],
@@ -80,12 +71,16 @@
   class Session {
     exercises = [];
 
+    constructor(texts) {
+      this.texts = texts;
+    }
+
     next(type, options) {
       if (usesTables(type) && options.tables.length === 0) return null;
 
       let exercise;
       for (let draws = 0; draws < 20; draws++) {
-        exercise = createExercise(type, options);
+        exercise = createExercise(type, options, this.texts);
         if (!this.exercises.some(x => x.question === exercise.question)) break;
       }
       this.exercises.push(exercise);
@@ -109,14 +104,15 @@
     }
   }
 
-  const COLUMNS = ['Oefening', 'Vraag', 'Mijn oplossingen', 'Aantal pogingen', 'Resultaat'];
+  const toRow = (x, texts) =>
+    [x.description, x.question, x.tries.join(', '), x.tries.length, isSolved(x) ? texts.right : texts.wrong];
 
-  const toRow = x =>
-    [x.description, x.question, x.tries.join(', '), x.tries.length, isSolved(x) ? 'Goed' : 'Fout'];
+  // Only the separator needs quoting: no value can contain a quote or line break.
+  function toCsv(exercises, texts) {
+    const cell = value => String(value).includes(texts.separator) ? `"${value}"` : value;
+    const rows = [texts.columns, ...exercises.map(x => toRow(x, texts))];
+    return '\uFEFF' + rows.map(row => row.map(cell).join(texts.separator) + '\r\n').join('');
+  }
 
-  // No quoting needed: no value can contain a semicolon, quote or line break.
-  const toCsv = exercises =>
-    '\uFEFF' + [COLUMNS, ...exercises.map(toRow)].map(row => row.join(';') + '\r\n').join('');
-
-  globalThis.Rekenen = { ALL_TABLES, COLUMNS, LABELS, Session, createExercise, isSolved, tablesText, toCsv, toRow, usesTables };
+  globalThis.Rekenen = { ALL_TABLES, Session, createExercise, isSolved, tablesText, toCsv, toRow, usesTables };
 })();
