@@ -1,4 +1,4 @@
-// Makes the page and app manifest of every language. Run after any change: node build.js
+// Makes the page and app manifest of every language, and the sitemap. Run after any change: node build.js
 const { readFileSync, writeFileSync, mkdirSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { URL, languages } = require('./src/texts.js');
@@ -62,11 +62,18 @@ const manifest = (code, t) => JSON.stringify({
     ({ name, url: `./#${type}`, icons: [{ src: `${t.path ? '../' : ''}icon-192.png`, sizes: '192x192', type: 'image/png' }] })),
 }, null, 2) + '\n';
 
+const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.values(languages).map(t => `  <url><loc>${URL}${t.path}</loc></url>`).join('\n')}
+</urlset>
+`;
+
 function build() {
   const version = createHash('sha256').update(read('exercises.js')).digest('hex').slice(0, 8);
   const template = read('src/template.html');
   const paths = Object.values(languages).map(t => `'${t.path || './'}'`).join(', ');
   const files = {
+    'sitemap.xml': sitemap(),
     'sw.js': read('sw.js')
       .replace(/VERSION = '\w+'/, `VERSION = '${version}'`)
       .replace(/PAGES = \[.*?\]/, `PAGES = [${paths}]`),
